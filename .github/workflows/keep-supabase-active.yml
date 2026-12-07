@@ -1,0 +1,39 @@
+name: Keep Supabase active
+
+on:
+  schedule:
+    # Once a day at 12:17 UTC (7:17 AM EST / 8:17 AM EDT).
+    - cron: '17 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  database-check:
+    name: Read-only database activity
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUPABASE_URL: https://ygpvzibmexkbgrtqufsg.supabase.co
+      # This is the same public publishable key already shipped to the browser app.
+      # Never use a secret or service-role key in this workflow.
+      SUPABASE_PUBLISHABLE_KEY: sb_publishable_lpXTcMIqRG8WbD1PGVdJtA_vK28lf1-
+    steps:
+      - name: Perform a read-only Supabase database query
+        shell: bash
+        run: |
+          set -euo pipefail
+          # RLS protects user_ledgers: anonymous requests cannot see user data.
+          # A small GET touches the database without changing any ledger entries.
+          status="$(curl --silent --show-error --location --retry 2 --retry-delay 5 \
+            --connect-timeout 10 --max-time 30 \
+            --output /dev/null --write-out '%{http_code}' \
+            --header "apikey: ${SUPABASE_PUBLISHABLE_KEY}" \
+            --header 'Accept: application/json' \
+            "${SUPABASE_URL}/rest/v1/user_ledgers?select=user_id&limit=1")"
+          echo "Supabase database check HTTP status: ${status}"
+          if [[ "${status}" != "200" && "${status}" != "206" ]]; then
+            echo "::error::Supabase database check failed (HTTP ${status}). Check if the project is paused and resume it in Supabase."
+            exit 1
+          fi
