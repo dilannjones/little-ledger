@@ -4,7 +4,7 @@
 
 [**Open Little Ledger**](https://dilannjones.github.io/little-ledger/)
 
-Little Ledger helps organize recurring bills across multiple bank accounts and work out how much to transfer from each biweekly paycheck—without rewriting lists or doing the math by hand. Each bank account acts like a digital envelope for a particular group of bills or savings allocations.
+Little Ledger helps organize recurring bills across multiple bank accounts and work out how much to transfer from each weekly or biweekly paycheck—without rewriting lists or doing the math by hand. Each bank account acts like a digital envelope for a particular group of bills or savings allocations.
 
 > Personal project · Built for everyday budgeting · No bank connection or automatic payments
 
@@ -16,10 +16,10 @@ Little Ledger helps organize recurring bills across multiple bank accounts and w
 
 ### ☑️ Bills Checklist — review first
 - Organize bills by the bank account that funds them.
-- Edit a monthly bill estimate and automatically calculate half as its suggested per-paycheck allocation.
+- Edit a monthly bill estimate and automatically calculate one quarter (weekly) or one half (biweekly) as its suggested per-paycheck allocation.
 - Override the per-paycheck amount manually whenever needed.
 - Mark individual bills **Reviewed**, or use **Check All / Uncheck All**.
-- Keep review checkmarks separate for each biweekly payday.
+- Keep review checkmarks separate for each scheduled payday.
 - Checking a bill **does not** mark it paid, transfer money, or change an account balance.
 
 ### 💸 Payday Plan — transfer second
@@ -54,7 +54,7 @@ Little Ledger helps organize recurring bills across multiple bank accounts and w
 5. Click **Record** for each bank account to track the completed transfer.
 6. Compare planned and actual totals, and revisit **Activity** if a transfer needs correcting.
 
-The selected pay period uses a biweekly schedule. Fixed per-paycheck allocations still apply even when a monthly bill isn't due during that two-week window.
+Choose Weekly or Biweekly and an actual payday under Payday Plan → Edit paycheck. The schedule is stored with your cloud ledger. Existing ledgers default to biweekly. Fixed allocations apply every paycheck, including extra-paycheck months. Changing frequency proportionally converts existing allocations; recorded reviews and transfers are retained.
 
 ## 🛠️ Tech stack
 
